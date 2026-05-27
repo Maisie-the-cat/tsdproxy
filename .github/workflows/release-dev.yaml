@@ -51,6 +51,9 @@ jobs:
       - name: Get Tailscale version
         run: echo "TAILSCALE_VERSION=$(go list -m tailscale.com | awk '{print $2}')" >> $GITHUB_ENV
 
+      - name: Set dev tag
+        run: echo "LATEST_TAG=dev" >> $GITHUB_ENV
+
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v7
         with:
